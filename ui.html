@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background: #0d0d0d;
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fbb800;
+    margin: 0 0 4px 0;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+  }
+  .spec {
+    background: #171717;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #b5b5b5;
+    padding: 4px 0;
+  }
+  .spec-row span:last-child {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  button {
+    width: 100%;
+    background: #fbb800;
+    color: #111111;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #ffc933;
+  }
+  .hint {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #6e6e6e;
+    text-align: center;
+  }
+  .footer {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 11px;
+    color: #6e6e6e;
+    text-align: center;
+  }
+  .footer span {
+    color: #fbb800;
+  }
+</style>
+</head>
+<body>
+  <p class="eyebrow">Kings Comp.</p>
+  <h1>Scoreplay Portrait Crop</h1>
+
+  <div class="spec">
+    <div class="spec-row"><span>Frame</span><span>1064 × 1506</span></div>
+    <div class="spec-row"><span>Imagen escalada</span><span>1629 × 2296</span></div>
+    <div class="spec-row"><span>Alineación</span><span>Center / Top</span></div>
+  </div>
+
+  <button id="run">Aplicar crop</button>
+  <p class="hint">Selecciona una o varias imágenes en el canvas antes de aplicar.</p>
+
+  <p class="footer">MADE with <span>&lt;3</span> by Ruxa Mala</p>
+
+  <script>
+    document.getElementById("run").onclick = () => {
+      parent.postMessage({ pluginMessage: { type: "run-crop" } }, "*");
+    };
+  </script>
+</body>
+</html>
