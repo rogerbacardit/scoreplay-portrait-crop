@@ -17,7 +17,7 @@ function runCrop() {
     return;
   }
 
-  const resizable = selection.filter((node) => "resize" in node);
+  const resizable = selection.filter((node) => "rescale" in node || "resize" in node);
   const skipped = selection.length - resizable.length;
 
   if (resizable.length === 0) {
@@ -35,9 +35,18 @@ function runCrop() {
 }
 
 function cropNode(node) {
-  const parent = node.parent;
-  const originalX = node.x;
-  const originalY = node.y;
+  const originalAbsX = node.absoluteTransform[0][2];
+  const originalAbsY = node.absoluteTransform[1][2];
+
+  // rescale (not resize) so any children — e.g. a larger raw image already
+  // cropped inside this node — grow proportionally instead of staying put
+  // while just the container box grows around them.
+  const scaleFactor = IMAGE_SIZE.width / node.width;
+  if ("rescale" in node) {
+    node.rescale(scaleFactor);
+  } else {
+    node.resize(node.width * scaleFactor, node.height * scaleFactor);
+  }
 
   const frame = figma.createFrame();
   frame.name = `${node.name} — Scoreplay Portrait`;
@@ -45,17 +54,13 @@ function cropNode(node) {
   frame.clipsContent = true;
   frame.fills = [];
 
-  if (parent && "appendChild" in parent) {
-    parent.appendChild(frame);
-  }
-
-  frame.x = originalX;
-  frame.y = originalY;
+  figma.currentPage.appendChild(frame);
+  frame.x = originalAbsX;
+  frame.y = originalAbsY;
 
   frame.appendChild(node);
 
-  node.resize(IMAGE_SIZE.width, IMAGE_SIZE.height);
-  node.x = (FRAME_SIZE.width - IMAGE_SIZE.width) / 2;
+  node.x = (FRAME_SIZE.width - node.width) / 2;
   node.y = 0;
 
   return frame;
